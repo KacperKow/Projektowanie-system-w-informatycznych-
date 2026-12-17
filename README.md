@@ -1,12 +1,10 @@
 # PSI – projekt zespołowy
 
-**Zespół:** [NAZWA ZESPOŁU]
+**Zespół:** projekt indywidualny (1 osoba)
 
-| Osoba | Login GitHub/GitLab |
+| Osoba | Login GitHub |
 |---|---|
-| Kacper [nazwisko] | [login] |
-| [imię nazwisko] | [login] |
-| [imię nazwisko] | [login] |
+| Kacper | [KacperKow](https://github.com/KacperKow) |
 
 **Temat roboczy:** System rezerwacji sal i sprzętu na uczelni (RezSala)
 
