@@ -24,8 +24,27 @@ Wywiad przeprowadzony z osobną instancją Claude (świeży kontekst, prompt jak
 | 9 | Jak wygląda wydawanie sprzętu i co z niezwróconym? | Zeszyt bez godzin zwrotu, szukanie telefonicznie, uszkodzenia mailem do IT. Chciałaby blokować wypożyczenia, ale nie wie, czy regulamin pozwala. | kryterium zwrotu w R-06 |
 | 10 | Kto ma się dowiadywać o rezerwacjach i zmianach? | Rezerwujący – mail o potwierdzeniu i każdej zmianie. Portiernia – lista na dany dzień. Kierowniczka – tylko o rezerwacjach do zatwierdzenia i konfliktach. | R-07; **R-15** lista dla portierni |
 
-**Ocena AI (po wyjściu z roli) – o co nie zapytaliśmy (skrót):**
-> Role i uprawnienia (doktoranci, goście, IT); skala (liczba sal, rezerwacji, jeden wydział czy uczelnia); logowanie i tożsamość; czy plan da się pobierać automatycznie; atrybuty sal i sprzętu (pojemność, dostępność dla osób z niepełnosprawnościami); rezerwacje cykliczne; nierozstrzygnięte sprzeczności (pyt. 4, 5, 6, 8, 9); regulamin i RODO; raporty obłożenia; kryteria sukcesu i priorytety; budżet i termin; migracja danych z Excela; procedura awaryjna; kalendarz akademicki i dni wolne.
+**Ocena AI (po wyjściu z roli) – wklejona w całości:**
+
+> Pytania były dobre. Odkryły główne bolączki (podwójne rezerwacje, ręczne przepisywanie planu, „martwe” rezerwacje) i reguły biznesowe (pierwszeństwo, limity, zatwierdzanie). Zabrakło jednak kilku obszarów, a w odpowiedziach zostały sprzeczności, których nie wyjaśniono.
+>
+> **O co nie zapytaliście, a powinniście:**
+> - **Użytkownicy i role.** Kto dokładnie będzie korzystał z systemu: studenci, prowadzący, doktoranci, pracownicy administracji, goście zewnętrzni? Ile jest osób w dziekanacie i czy wszystkie mają te same uprawnienia? Czy portiernia i dział IT są użytkownikami systemu?
+> - **Skala.** Ile jest sal, budynków, wydziałów i sztuk sprzętu? Ile rezerwacji jest dziennie lub tygodniowo? Czy system ma obsługiwać jeden wydział, czy całą uczelnię?
+> - **Logowanie i tożsamość.** Jak użytkownicy mają się logować? Czy uczelnia ma wspólne konto lub system tożsamości, z którym trzeba się zintegrować?
+> - **Integracja z systemem planu zajęć.** Padła informacja, że plan jest w „systemie dziekanatowym”, ale nikt nie zapytał, czy da się z niego pobierać dane automatycznie, jak często i kto za ten system odpowiada.
+> - **Atrybuty sal i sprzętu.** Pojemność, wyposażenie (rzutnik, komputery, dostępność dla osób z niepełnosprawnościami), możliwość wyszukiwania sali po cechach. Czy sprzęt jest przypisany do sali, czy jest mobilny? Czy sprzęt rezerwuje się razem z salą, czy osobno?
+> - **Rezerwacje cykliczne.** Np. koło naukowe co wtorek przez cały semestr. To bardzo częsty przypadek, którego nie poruszono.
+> - **Sprzeczności w odpowiedziach, które trzeba doprecyzować:** pierwszeństwo prowadzącego kontra zasada „kto pierwszy, ten lepszy” (pyt. 5); laboratoria: potwierdzane od razu czy zatwierdzane (pyt. 8); wyjątki typu obrony i egzaminy komisyjne wobec zasady „plan zawsze wygrywa” (pyt. 4); kto i jak sprawdza nieobecność oraz czy blokady są zgodne z regulaminem (pyt. 6 i 9).
+> - **Regulamin i aspekty prawne.** Czy istnieje regulamin rezerwacji i wypożyczeń? Kto zatwierdza zmiany zasad? Kwestie RODO: jakie dane osobowe system przechowuje i jak długo.
+> - **Raporty i statystyki.** Czy kierownictwo potrzebuje raportów obłożenia sal, nieobecności, zaginionego sprzętu?
+> - **Kryteria sukcesu i priorytety.** Co musi działać na start, a co może poczekać? Po czym klientka pozna, że system się sprawdził?
+> - **Ograniczenia projektu.** Termin wdrożenia, budżet, kto będzie utrzymywał system, czy potrzebna jest wersja na telefon.
+> - **Okres przejściowy.** Co z istniejącymi danymi w Excelu i zeszytach? Czy trzeba je przenieść? Jak przeszkolić pracowników i portiernię?
+> - **Sytuacje awaryjne.** Co, gdy system nie działa, np. w poniedziałek rano? Czy potrzebna jest procedura zastępcza?
+> - **Godziny otwarcia i dni wolne.** Kalendarz akademicki, sesja, święta, dni rektorskie: kto je wprowadza do systemu.
+>
+> **Rekomendacja:** przed spisaniem wymagań warto zrobić drugą, krótką rundę pytań. Skupcie się w niej na rozstrzygnięciu sprzeczności, rolach użytkowników, integracji z systemem planu oraz rezerwacjami cyklicznymi, bo to najbardziej wpłynie na architekturę systemu.
 
 Wykorzystanie oceny: skala → NF-01/NF-02; logowanie → R-05; atrybuty sal → R-10, NF-05; cykliczne → R-13 (Won't); RODO → NF-06; raporty → R-12; awaria/plan → NF-08; sprzeczności → sekcja „Pytania otwarte” w `wymagania.md`. Odrzucone: budżet i termin – *poza zakresem* (projekt studencki), migracja z Excela – *poza zakresem*, kalendarz akademicki – *Lab 2*.
 

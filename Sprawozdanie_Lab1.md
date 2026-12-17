@@ -9,7 +9,7 @@ Wybór tematu, założenie repozytorium i przygotowanie pierwszej wersji wymaga�
 ## 2. Przebieg
 | Krok | Co zrobiono | Wynik |
 |---|---|---|
-| 1. Repozytorium | Repozytorium z szablonu, README z nazwą zespołu, składem i tematem | `README.md` |
+| 1. Repozytorium | Repozytorium na GitHubie (KacperKow/Projektowanie-system-w-informatycznych-), struktura `docs/` jak w szablonie (plik `psi-szablon-repozytorium.zip` był niedostępny), README ze składem i tematem. Projekt wykonany indywidualnie – role z wywiadu (prowadzący rozmowę, notujący, pilnujący czasu) pełniła jedna osoba | `README.md` |
 | 2. Temat i aktorzy | 5 aktorów ludzkich (student, prowadzący, dziekanat, administrator sal, portier), 3 systemy zewnętrzne (USOS, SSO, poczta) | tabela w `docs/wymagania.md` |
 | 3. Wersja 0 | 10 wymagań spisanych bez AI | sekcja „Wersja 0 – bez AI” |
 | 4. Wywiad z AI-klientem | Osobna instancja Claude w roli kierowniczki dziekanatu, 10 pytań w 3 turach (otwarte → wyjątki), ocena AI; sprzeczności klienta zapisane jako pytania otwarte | `docs/ai-log.md` §1 |
