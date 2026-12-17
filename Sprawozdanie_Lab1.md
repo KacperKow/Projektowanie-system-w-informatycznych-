@@ -1,6 +1,6 @@
 # Sprawozdanie – PSI, Laboratorium 1: Wymagania z AI
 
-**Zespół:** projekt indywidualny · **Skład:** Kacper (KacperKow) · **Data:** 2026-12-17
+**Zespół:** projekt indywidualny · **Skład:** Kacper Kowalczyk (KacperKow) · **Data:** 2026-12-17
 **Temat:** System rezerwacji sal i sprzętu na uczelni (RezSala) · **Wynik:** tag `v0.1-wymagania`
 
 ## 1. Cel

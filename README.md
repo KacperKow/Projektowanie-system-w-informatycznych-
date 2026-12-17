@@ -4,7 +4,7 @@
 
 | Osoba | Login GitHub |
 |---|---|
-| Kacper | [KacperKow](https://github.com/KacperKow) |
+| Kacper Kowalczyk | [KacperKow](https://github.com/KacperKow) |
 
 **Temat roboczy:** System rezerwacji sal i sprzętu na uczelni (RezSala)
 
