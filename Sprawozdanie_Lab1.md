@@ -1,0 +1,33 @@
+# Sprawozdanie – PSI, Laboratorium 1: Wymagania z AI
+
+**Zespół:** [nazwa] · **Skład:** Kacper [nazwisko], [..], [..] · **Data:** 2026-12-17
+**Temat:** System rezerwacji sal i sprzętu na uczelni (RezSala) · **Wynik:** tag `v0.1-wymagania`
+
+## 1. Cel
+Wybór tematu, założenie repozytorium i przygotowanie pierwszej wersji wymagań sprawdzonej przez AI pod kątem luk.
+
+## 2. Przebieg
+| Krok | Co zrobiono | Wynik |
+|---|---|---|
+| 1. Repozytorium | Repozytorium z szablonu, README z nazwą zespołu, składem i tematem | `README.md` |
+| 2. Temat i aktorzy | 4 aktorów ludzkich (student, prowadzący, dziekanat, administrator sal), 3 systemy zewnętrzne (USOS, SSO, poczta) | tabela w `docs/wymagania.md` |
+| 3. Wersja 0 | 10 wymagań spisanych bez AI | sekcja „Wersja 0 – bez AI” |
+| 4. Wywiad z AI-klientem | AI w roli kierowniczki dziekanatu, 10 pytań (otwarte → wyjątki), ocena AI | `docs/ai-log.md` §1 |
+| 5. Historyjki | 13 historyjek R-01…R-13, MoSCoW: 5 Must, 4 Should, 3 Could, 1 Won't; kryteria Zakładając/Gdy/Wtedy, każda Must ma kryterium błędu | `docs/wymagania.md` §3 |
+| 6. Łowca luk | Po 15 przypadków brzegowych dla R-01, R-02, R-03, decyzja K/H/X dla każdego | `docs/ai-log.md` §2 |
+| 7. Niefunkcjonalne | 8 wymagań NF-01…NF-08 z liczbą i sposobem sprawdzenia | `docs/wymagania.md` §4 |
+| 8. Porównanie i tag | Zestawienie liczbowe, refleksja, commit i tag | `docs/ai-log.md` §3–4 |
+
+## 3. Wyniki liczbowe
+- Wersja 0: 10 wymagań, przetrwało 10.
+- Dzięki AI: +4 historyjki, +8 kryteriów, +4 wymagania niefunkcjonalne.
+- Zmyślone przez AI i odrzucone: 2.
+
+## 4. Odpowiedzi na pytania kontrolne
+1. **Aktor ludzki a system zewnętrzny.** Aktor ludzki to osoba, która korzysta z systemu i ma własne cele (np. student). System zewnętrzny to inny system, z którym nasz wymienia dane (np. USOS). Oba wyznaczają granicę systemu: aktorzy dają wymagania funkcjonalne, a systemy zewnętrzne interfejsy, zależności i ryzyka (np. awaria USOS).
+2. **Historyjka nietestowalna i poprawka.** „Jako student chcę, żeby wyszukiwanie sal było wygodne” – nie da się tego sprawdzić. Poprawiona: R-10 – „Zakładając, że 2.15 ma 10 miejsc i tablicę, a 2.16 ma 6, gdy student filtruje ‚min. 8 osób, tablica’, wtedy wynik zawiera 2.15 i nie zawiera 2.16”.
+3. **Wymaganie zmyślone przez AI.** Kary za nieodebrane rezerwacje – pojawiło się tylko w ocenie AI po wywiadzie, klient nigdy o tym nie mówił, więc nikt tego nie chce.
+4. **NF o największym wpływie na architekturę.** NF-08 (plan z USOS nie starszy niż 24 h) razem z R-03 – wymusza moduł integracji z USOS, synchronizację w tle, kolejkę ponowień i lokalną kopię planu. NF-01 (200 równoczesnych użytkowników, < 2 s) wymusza obsługę współbieżnych rezerwacji (blokady/transakcje).
+
+## 5. Wnioski
+AI dobrze uzupełnia wymagania o wyjątki i przypadki brzegowe, ale część jego propozycji jest zmyślona lub poza zakresem, więc każdą trzeba zweryfikować pytaniem „kto tego naprawdę chce?”. Wersja 0 bez AI była potrzebna jako punkt odniesienia do porównania.
