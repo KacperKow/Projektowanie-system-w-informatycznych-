@@ -10,23 +10,23 @@ Wybór tematu, założenie repozytorium i przygotowanie pierwszej wersji wymaga�
 | Krok | Co zrobiono | Wynik |
 |---|---|---|
 | 1. Repozytorium | Repozytorium z szablonu, README z nazwą zespołu, składem i tematem | `README.md` |
-| 2. Temat i aktorzy | 4 aktorów ludzkich (student, prowadzący, dziekanat, administrator sal), 3 systemy zewnętrzne (USOS, SSO, poczta) | tabela w `docs/wymagania.md` |
+| 2. Temat i aktorzy | 5 aktorów ludzkich (student, prowadzący, dziekanat, administrator sal, portier), 3 systemy zewnętrzne (USOS, SSO, poczta) | tabela w `docs/wymagania.md` |
 | 3. Wersja 0 | 10 wymagań spisanych bez AI | sekcja „Wersja 0 – bez AI” |
-| 4. Wywiad z AI-klientem | AI w roli kierowniczki dziekanatu, 10 pytań (otwarte → wyjątki), ocena AI | `docs/ai-log.md` §1 |
-| 5. Historyjki | 13 historyjek R-01…R-13, MoSCoW: 5 Must, 4 Should, 3 Could, 1 Won't; kryteria Zakładając/Gdy/Wtedy, każda Must ma kryterium błędu | `docs/wymagania.md` §3 |
+| 4. Wywiad z AI-klientem | Osobna instancja Claude w roli kierowniczki dziekanatu, 10 pytań w 3 turach (otwarte → wyjątki), ocena AI; sprzeczności klienta zapisane jako pytania otwarte | `docs/ai-log.md` §1 |
+| 5. Historyjki | 15 historyjek R-01…R-15, MoSCoW: 5 Must, 5 Should, 4 Could, 1 Won't; kryteria Zakładając/Gdy/Wtedy, każda Must ma kryterium błędu | `docs/wymagania.md` §3 |
 | 6. Łowca luk | Po 15 przypadków brzegowych dla R-01, R-02, R-03, decyzja K/H/X dla każdego | `docs/ai-log.md` §2 |
 | 7. Niefunkcjonalne | 8 wymagań NF-01…NF-08 z liczbą i sposobem sprawdzenia | `docs/wymagania.md` §4 |
 | 8. Porównanie i tag | Zestawienie liczbowe, refleksja, commit i tag | `docs/ai-log.md` §3–4 |
 
 ## 3. Wyniki liczbowe
 - Wersja 0: 10 wymagań, przetrwało 10.
-- Dzięki AI: +4 historyjki, +8 kryteriów, +4 wymagania niefunkcjonalne.
+- Dzięki AI: +6 historyjek, +10 kryteriów, +4 wymagania niefunkcjonalne.
 - Zmyślone przez AI i odrzucone: 2.
 
 ## 4. Odpowiedzi na pytania kontrolne
 1. **Aktor ludzki a system zewnętrzny.** Aktor ludzki to osoba, która korzysta z systemu i ma własne cele (np. student). System zewnętrzny to inny system, z którym nasz wymienia dane (np. USOS). Oba wyznaczają granicę systemu: aktorzy dają wymagania funkcjonalne, a systemy zewnętrzne interfejsy, zależności i ryzyka (np. awaria USOS).
 2. **Historyjka nietestowalna i poprawka.** „Jako student chcę, żeby wyszukiwanie sal było wygodne” – nie da się tego sprawdzić. Poprawiona: R-10 – „Zakładając, że 2.15 ma 10 miejsc i tablicę, a 2.16 ma 6, gdy student filtruje ‚min. 8 osób, tablica’, wtedy wynik zawiera 2.15 i nie zawiera 2.16”.
-3. **Wymaganie zmyślone przez AI.** Kary za nieodebrane rezerwacje – pojawiło się tylko w ocenie AI po wywiadzie, klient nigdy o tym nie mówił, więc nikt tego nie chce.
+3. **Wymaganie zmyślone przez AI.** Blokada rezerwacji dla „notorycznie nieobecnych” – AI-klient sam przyznał, że nie wie, czy regulamin na to pozwala, i nie umiał wskazać, kto miałby to egzekwować. Poznaliśmy to po braku uzasadnienia i niepewności klienta, a także po sprzecznych odpowiedziach w sprawie pierwszeństwa i zatwierdzania laboratoriów.
 4. **NF o największym wpływie na architekturę.** NF-08 (plan z USOS nie starszy niż 24 h) razem z R-03 – wymusza moduł integracji z USOS, synchronizację w tle, kolejkę ponowień i lokalną kopię planu. NF-01 (200 równoczesnych użytkowników, < 2 s) wymusza obsługę współbieżnych rezerwacji (blokady/transakcje).
 
 ## 5. Wnioski

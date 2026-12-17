@@ -7,7 +7,8 @@
 | Student | ludzki | Znaleźć i zarezerwować wolną salę do nauki lub wypożyczyć sprzęt. |
 | Prowadzący | ludzki | Zarezerwować salę/sprzęt na zajęcia dodatkowe i odwołać rezerwację. |
 | Pracownik dziekanatu | ludzki | Blokować sale na zajęcia planowe i egzaminy, rozstrzygać konflikty. |
-| Administrator sal | ludzki | Zarządzać salami, sprzętem, ich stanem i wydawaniem sprzętu. |
+| Administrator sal | ludzki | Zarządzać salami, sprzętem i ich stanem. |
+| Portier | ludzki | Wiedzieć, komu wydać klucz i sprzęt, odnotować obecność i zwrot. |
 | USOS | system zewnętrzny | Dostarcza plan zajęć (zajętość sal) i dane o studentach/prowadzących. |
 | Logowanie uczelniane (SSO) | system zewnętrzny | Uwierzytelnia użytkowników i podaje ich rolę. |
 | Poczta uczelniana | system zewnętrzny | Wysyła potwierdzenia, przypomnienia i powiadomienia o odwołaniu. |
@@ -44,11 +45,12 @@ Jako student chcę zobaczyć wolne sale w wybranym dniu i godzinach, aby szybko 
 Jako student chcę zarezerwować wolną salę na wybrany czas, aby przygotować się z zespołem.
 - Zakładając, że sala 2.15 jest wolna 11–13
 - Gdy student rezerwuje ją na 11–13
-- Wtedy rezerwacja ma status „potwierdzona” i pojawia się na liście „Moje rezerwacje”
+- Wtedy rezerwacja ma status „oczekuje na zatwierdzenie” (R-14), sala jest wstępnie zablokowana i rezerwacja pojawia się na liście „Moje rezerwacje”
 - **Błąd:** Zakładając, że sala 2.14 jest zajęta 10–12, Gdy student wybiera 11–12, Wtedy system odrzuca rezerwację i proponuje 3 najbliższe wolne sale.
 - *(łowca-luk)* Zakładając, że dwóch studentów w tej samej sekundzie rezerwuje 2.15 na 11–13, Gdy obie prośby dotrą do systemu, Wtedy dokładnie jedna zostaje potwierdzona, a druga odrzucona.
 - *(łowca-luk, klient-AI)* Zakładając, że student rezerwuje na dłużej niż 3 h, Gdy wysyła rezerwację, Wtedy system ją odrzuca (limit 3 h dziennie dla studenta).
 - *(łowca-luk)* Zakładając, że rezerwacja ma się zacząć za więcej niż 14 dni, Gdy student ją wysyła, Wtedy system ją odrzuca.
+- *(klient-AI)* Zakładając, że trwa sesja egzaminacyjna, Gdy student próbuje zarezerwować salę, Wtedy system odrzuca rezerwację z komunikatem.
 
 ### R-03 Blokada sal przez zajęcia planowe (Must) · klient-AI
 Jako pracownik dziekanatu chcę, aby zajęcia z USOS automatycznie blokowały sale, aby nikt nie zarezerwował sali w czasie zajęć.
@@ -77,6 +79,7 @@ Jako prowadzący chcę zarezerwować sprzęt (rzutnik, laptop, mikrofon), aby mi
 - Zakładając, że są 2 rzutniki i 1 jest zarezerwowany 12–14
 - Gdy prowadzący rezerwuje rzutnik na 13–14
 - Wtedy rezerwacja jest potwierdzona, a liczba dostępnych rzutników 13–14 wynosi 0
+- *(klient-AI)* Zakładając, że rzutnik miał być zwrócony o 14:00, Gdy portier nie odnotował zwrotu do 15:00, Wtedy system oznacza rzutnik jako „niezwrócony” i wysyła e-mail do wypożyczającego
 
 ### R-07 Potwierdzenie i przypomnienie e-mail (Should) · V0, klient-AI
 Jako użytkownik chcę dostać e-mail z potwierdzeniem i przypomnienie przed rezerwacją, aby o niej nie zapomnieć.
@@ -86,7 +89,7 @@ Jako użytkownik chcę dostać e-mail z potwierdzeniem i przypomnienie przed rez
 
 ### R-08 Automatyczne zwolnienie niepotwierdzonej sali (Should) · klient-AI
 Jako student chcę, aby nieodebrane rezerwacje wygasały, aby sale „na zapas” nie blokowały innych.
-- Zakładając, że rezerwacja zaczęła się o 11:00 i nikt nie potwierdził obecności (kod QR przy sali)
+- Zakładając, że rezerwacja zaczęła się o 11:00, a portier nie odnotował wydania klucza
 - Gdy jest 11:15
 - Wtedy rezerwacja ma status „wygasła”, a sala jest wolna
 
@@ -120,6 +123,19 @@ Jako prowadzący chcę zarezerwować salę co tydzień przez semestr, aby nie ro
 - Gdy prowadzący tworzy rezerwację cykliczną na 15 tygodni
 - Wtedy powstaje 15 rezerwacji
 
+### R-14 Zatwierdzanie rezerwacji przez dziekanat (Should) · klient-AI
+Jako pracownik dziekanatu chcę zatwierdzać rezerwacje studentów, auli, laboratoriów oraz wieczorne i weekendowe, aby kontrolować wykorzystanie drogich sal.
+- Zakładając, że student złożył rezerwację sali 2.15 ze statusem „oczekuje na zatwierdzenie”
+- Gdy pracownik dziekanatu ją zatwierdza
+- Wtedy status zmienia się na „potwierdzona”, a student dostaje e-mail
+- Zakładając, że prowadzący rezerwuje zwykłą salę dydaktyczną w dzień roboczy 8–18, Gdy wysyła rezerwację, Wtedy jest ona od razu „potwierdzona”
+
+### R-15 Lista dla portierni (Could) · klient-AI
+Jako portier chcę widzieć listę rezerwacji na dany dzień, aby wiedzieć, komu wydać klucz i sprzęt.
+- Zakładając, że na 2027-03-10 są 3 potwierdzone i 1 oczekująca rezerwacja
+- Gdy portier otwiera listę na ten dzień
+- Wtedy widzi 3 potwierdzone rezerwacje posortowane według godziny
+
 **Must: 5 (R-01…R-05) – limit spełniony.** Test INVEST: każda historyjka dotyczy jednej funkcji, ma wartość dla wskazanego aktora, da się ją oszacować i sprawdzić testem (konkretne dane w kryteriach). R-03 zależy od integracji z USOS – świadomie zaakceptowane.
 
 ## 4. Wymagania niefunkcjonalne
@@ -136,5 +152,7 @@ Jako prowadzący chcę zarezerwować salę co tydzień przez semestr, aby nie ro
 | NF-08 | Synchronizacja | Plan z USOS nie starszy niż 24 h w 99% czasu | monitoring czasu ostatniej synchronizacji |
 
 ## 5. Pytania otwarte (sprzeczności klienta)
-- Klient najpierw podał limit rezerwacji „2 godziny”, potem „3 godziny”. **Przyjęto 3 h** – nowsza, uzasadniona odpowiedź (zajęcia projektowe trwają 3 h). Do potwierdzenia z dziekanatem.
-- Klient nie zdecydował, czy prowadzący ma pierwszeństwo przed studentem przy konflikcie – na razie obowiązuje „kto pierwszy, ten lepszy”.
+- **Pierwszeństwo prowadzący vs student:** klient podał „prowadzący”, potem „kto pierwszy, ten lepszy”, potem „prowadzący wygrywa tylko z niezatwierdzoną rezerwacją”. **Przyjęto ostatnią wersję** – godzi obie zasady i pasuje do R-14.
+- **Laboratoria:** najpierw „prowadzący w zwykłych salach od razu”, potem „laboratoria też prowadzących do zatwierdzenia”. **Przyjęto: wszystkie laboratoria do zatwierdzenia** (drogi sprzęt).
+- **Obrony i egzaminy komisyjne** a zasada „plan zawsze wygrywa” – rozstrzyga ręcznie dziekanat; poza zakresem automatyzacji.
+- **Blokady za nieobecność / niezwrócony sprzęt** – klient nie wie, czy regulamin pozwala. Odłożone do sprawdzenia regulaminu.
