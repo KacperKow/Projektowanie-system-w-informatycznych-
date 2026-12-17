@@ -14,13 +14,13 @@ Wybór tematu, założenie repozytorium i przygotowanie pierwszej wersji wymaga�
 | 3. Wersja 0 | 10 wymagań spisanych bez AI | sekcja „Wersja 0 – bez AI” |
 | 4. Wywiad z AI-klientem | Osobna instancja Claude w roli kierowniczki dziekanatu, 10 pytań w 3 turach (otwarte → wyjątki), ocena AI; sprzeczności klienta zapisane jako pytania otwarte | `docs/ai-log.md` §1 |
 | 5. Historyjki | 15 historyjek R-01…R-15, MoSCoW: 5 Must, 5 Should, 4 Could, 1 Won't; kryteria Zakładając/Gdy/Wtedy, każda Must ma kryterium błędu | `docs/wymagania.md` §3 |
-| 6. Łowca luk | Po 15 przypadków brzegowych dla R-01, R-02, R-03, decyzja K/H/X dla każdego | `docs/ai-log.md` §2 |
+| 6. Łowca luk | Osobna instancja Claude: po 15 przypadków dla R-01, R-02, R-03 (45), decyzje: 19 K, 4 H, 22 X | `docs/ai-log.md` §2 |
 | 7. Niefunkcjonalne | 8 wymagań NF-01…NF-08 z liczbą i sposobem sprawdzenia | `docs/wymagania.md` §4 |
 | 8. Porównanie i tag | Zestawienie liczbowe, refleksja, commit i tag | `docs/ai-log.md` §3–4 |
 
 ## 3. Wyniki liczbowe
 - Wersja 0: 10 wymagań, przetrwało 10.
-- Dzięki AI: +6 historyjek, +10 kryteriów, +4 wymagania niefunkcjonalne.
+- Dzięki AI: +6 historyjek, +24 kryteria, +4 wymagania niefunkcjonalne.
 - Zmyślone przez AI i odrzucone: 2.
 
 ## 4. Odpowiedzi na pytania kontrolne

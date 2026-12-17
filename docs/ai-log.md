@@ -31,60 +31,71 @@ Wykorzystanie oceny: skala → NF-01/NF-02; logowanie → R-05; atrybuty sal →
 
 ## 2. AI jako łowca luk (krok 6)
 
-**Prompt (dla R-01, R-02, R-03):**
+Uruchomione w osobnej instancji Claude (świeży kontekst) dla 3 historyjek Must, z kryteriami bez dopisków z łowcy luk.
+
+**Prompt (osobno dla R-01, R-02, R-03):**
 > Oto historyjka z kryteriami akceptacji: [wklejona historyjka]. Wypisz 15 przypadków brzegowych i sytuacji błędnych, których kryteria nie obejmują. Dla każdego napisz jedno zdanie, dlaczego może się zdarzyć. Nie proponuj rozwiązań, tylko sytuacje.
 
-Decyzje: **K** – nowe kryterium, **H** – nowa historyjka, **X** – odrzucone (uzasadnienie jednym słowem).
+Decyzje: **K** – nowe kryterium, **H** – przypisane do innej/nowej historyjki, **X** – odrzucone (uzasadnienie jednym słowem).
 
 ### R-01 Wyszukiwanie wolnej sali
-| # | Przypadek | Decyzja |
+| # | Przypadek wskazany przez AI | Decyzja |
 |---|---|---|
-| 1 | Data z przeszłości | K |
-| 2 | Plan z USOS nieaktualny | K |
-| 3 | Brak jakiejkolwiek wolnej sali | X – oczywiste (pusta lista) |
-| 4 | Wyszukiwanie w niedzielę/święto, gdy budynek zamknięty | X – Lab 2 (godziny otwarcia) |
-| 5 | Przedział przechodzi przez północ | X – nierealny |
-| 6 | Sala wyłączona przez administratora | H – pokryte w R-09 |
-| 7 | Bardzo szeroki zakres (cały semestr) | X – zakres (limit 14 dni) |
-| 8 | Strefa czasowa / zmiana czasu | X – nierealny |
-| 9 | Godziny nie co pełne 15 min (np. 11:07) | X – UI |
-| 10 | Sala częściowo wolna w przedziale | X – pokryte (R-01 kryterium) |
-| 11 | Student bez uprawnień do budynku | X – zakres |
-| 12 | Równoczesna zmiana danych w trakcie wyszukiwania | X – pokryte R-02 #1 |
-| 13 | Sala zbyt mała dla grupy | H – pokryte w R-10 |
-| 14 | Długi czas odpowiedzi przy wielu salach | K – jako NF-02 |
-| 15 | Wyszukiwanie przez niezalogowanego | X – pokryte R-05 |
+| 1 | Początek równy końcowi (11–11) | K |
+| 2 | Data z przeszłości | K |
+| 3 | Dzień zamknięcia budynku (święto, dni rektorskie) | X – Lab 2 (kalendarz) |
+| 4 | Sala zajęta tylko w części przedziału | K |
+| 5 | Przedziały stykające się na granicy (do 11 / od 11) | K |
+| 6 | Żadna sala nie jest wolna | X – oczywiste |
+| 7 | Godziny poza otwarciem budynku | X – Lab 2 |
+| 8 | Przedział przez północ | X – nierealny |
+| 9 | Puste pole daty/godziny | X – UI |
+| 10 | Zły format godziny („25:00”) | X – UI |
+| 11 | Ktoś rezerwuje salę między wyszukaniem a kliknięciem | H – R-02 (współbieżność) |
+| 12 | Nieaktualne dane z USOS | K |
+| 13 | Sala wyłączona (remont) bez rezerwacji | H – R-09 |
+| 14 | Sala z rezerwacją „oczekującą” | K |
+| 15 | Strefy czasowe / zmiana czasu | X – nierealny |
 
 ### R-02 Rezerwacja sali
-| # | Przypadek | Decyzja |
+| # | Przypadek wskazany przez AI | Decyzja |
 |---|---|---|
 | 1 | Dwie rezerwacje w tej samej sekundzie | K |
-| 2 | Rezerwacja ponad limit czasu | K |
-| 3 | Rezerwacja dalej niż 14 dni | K |
-| 4 | Student ma już inną rezerwację w tym czasie | K – do dopisania na Lab 2 |
-| 5 | Rezerwacja na 0 minut | X – UI |
-| 6 | Nieodebrana rezerwacja | H – R-08 |
-| 7 | Sala wyłączona w trakcie rezerwacji | H – R-09 |
-| 8 | Utrata połączenia przy wysyłaniu | X – techniczne |
-| 9 | Student skreślony po rezerwacji | X – rzadkie |
-| 10 | Kolizja z nowymi zajęciami z USOS | H – R-03 |
-| 11 | E-mail nie dociera | X – zakres |
-| 12 | Wielokrotne kliknięcie „Rezerwuj” | X – pokryte #1 |
-| 13 | Rezerwacja dla grupy większej niż sala | X – zakres |
-| 14 | Rezerwacja zaczynająca się „teraz” | X – dozwolone |
-| 15 | Student rezerwuje wiele sal jednocześnie | X – limit 3 h wystarcza |
+| 2 | Dokładnie 3 h / dokładnie 14 dni – czy granica dozwolona | K |
+| 3 | Rezerwacja na czas, który minął | K |
+| 4 | Obejście limitu kilkoma rezerwacjami po 3 h | K |
+| 5 | Wiele sal naraz na ten sam czas | X – pokryte #4 |
+| 6 | Rezerwacja zaczyna się przed sesją, kończy w sesji | X – rzadkie |
+| 7 | Sesja ogłoszona po złożeniu rezerwacji | X – rzadkie |
+| 8 | Rezerwacja „oczekująca” niezatwierdzona do terminu | K |
+| 9 | Blokada zostaje po odrzuceniu/anulowaniu | K |
+| 10 | Mniej niż 3 wolne sale do zaproponowania | K |
+| 11 | Proponowane sale zajęte, zanim student wybierze | X – pokryte #1 |
+| 12 | Sala za mała dla zespołu | H – R-10 |
+| 13 | Odwołanie rezerwacji „oczekującej” | H – R-04 |
+| 14 | Wygaśnięcie sesji logowania w trakcie | X – techniczne |
+| 15 | Rezerwacja przez północ / zmiana czasu | X – nierealny |
 
 ### R-03 Blokada sal przez zajęcia planowe
-| # | Przypadek | Decyzja |
+| # | Przypadek wskazany przez AI | Decyzja |
 |---|---|---|
 | 1 | USOS niedostępny | K |
-| 2 | Zajęcia odwołane w USOS – sala się zwalnia | X – pokryte (synchronizacja) |
-| 3 | Sala w USOS ma inną nazwę niż w systemie | X – Lab 2 (model danych) |
-| 4 | Kolizja z rezerwacją prowadzącego (nie studenta) | X – pokryte kryterium błędu |
-| 5 | Zajęcia jednorazowe (zjazdy) | X – pokryte |
-| 6 | Egzamin poza planem semestru | H – do Lab 2 |
-| 7 | Rezerwacja anulowana kilka minut przed startem | X – rzadkie |
-| 8–15 | Pozostałe (np. błędne dane w USOS, wiele kampusów) | X – zakres |
+| 2 | Plan pobrany niekompletnie | X – Lab 3 (architektura) |
+| 3 | Inne identyfikatory sal w USOS | X – Lab 2 (model danych) |
+| 4 | Sala w USOS, której nie ma w systemie | X – Lab 2 |
+| 5 | Zajęcia usunięte/przeniesione – blokada zostaje | K |
+| 6 | Zajęcia co 2 tygodnie / część semestru | X – pokryte (konkretne terminy) |
+| 7 | Jednorazowe odwołanie zajęć | X – pokryte #5 |
+| 8 | Częściowa kolizja z rezerwacją | K |
+| 9 | Kolizja z rezerwacją „oczekującą” | K (razem z #8) |
+| 10 | Kolidująca rezerwacja właśnie trwa | X – rzadkie |
+| 11 | E-mail nie dochodzi | X – zakres |
+| 12 | Brak wolnej sali do zaproponowania | K |
+| 13 | Ta sama sala zaproponowana kilku osobom | X – rzadkie |
+| 14 | Ponowna synchronizacja → drugi e-mail | K |
+| 15 | Rezerwacja w trakcie synchronizacji | X – pokryte R-02 #1 |
+
+**Podsumowanie:** 45 przypadków → 19 decyzji K (18 kryteriów; R-03 #8 i #9 połączone), 4 H, 22 X.
 
 ## 3. Porównanie (krok 8)
 
@@ -92,9 +103,9 @@ Decyzje: **K** – nowe kryterium, **H** – nowa historyjka, **X** – odrzucon
 |---|---|
 | Wymagania z Wersji 0, które przetrwały | 10 / 10 (V0-4 połączone z kryterium błędu R-02) |
 | Nowe dzięki AI – historyjki | 6 (R-03, R-08, R-12, R-13, R-14, R-15) |
-| Nowe dzięki AI – kryteria | 10 |
+| Nowe dzięki AI – kryteria | 24 (6 z wywiadu, 18 z łowcy luk) |
 | Nowe dzięki AI – wymagania niefunkcjonalne | 4 (NF-02, NF-05, NF-06, NF-08) |
-| Zmyślone przez AI (odrzucone) | 2 (blokada „notorycznie nieobecnych” – sam klient nie wie, czy regulamin na to pozwala; „przedział przez północ” z łowcy luk) |
+| Zmyślone przez AI (odrzucone) | 2 (blokada „notorycznie nieobecnych” – sam klient nie wie, czy regulamin na to pozwala; „przedział przez północ” i strefy czasowe z łowcy luk – nierealne) |
 
 ## 4. Refleksja (3 zdania)
 AI-klient wniósł reguły, o których w Wersji 0 nie pomyśleliśmy: zatwierdzanie rezerwacji przez dziekanat, pierwszeństwo zajęć planowych z USOS, zwalnianie nieodebranych sal po 15 minutach i rolę portierni. AI zmyśliło część reguł bez oparcia w realnych potrzebach (blokady nieobecnych „może regulamin nie pozwala”) i samo sobie zaprzeczało w sprawie pierwszeństwa i zatwierdzania laboratoriów – zapisaliśmy to jako pytania otwarte. AI nie zauważyło, że student może mieć dwie nakładające się rezerwacje w różnych salach, a jego ocena wywiadu mieszała rzeczy istotne (role, skala) z nieistotnymi dla nas (budżet, migracja z Excela).

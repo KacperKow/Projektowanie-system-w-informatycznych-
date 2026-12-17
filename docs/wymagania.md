@@ -40,6 +40,10 @@ Jako student chcę zobaczyć wolne sale w wybranym dniu i godzinach, aby szybko 
 - **Błąd:** Zakładając, że student podał godzinę końca wcześniejszą niż początku, Gdy wysyła wyszukiwanie, Wtedy system nie wykonuje wyszukiwania i pokazuje komunikat „Godzina końca musi być późniejsza niż początku”.
 - *(łowca-luk)* Zakładając, że student wybiera datę z przeszłości, Gdy wysyła wyszukiwanie, Wtedy system odrzuca je z komunikatem.
 - *(łowca-luk)* Zakładając, że dane z USOS są starsze niż 24 h, Gdy student wyszukuje sale, Wtedy wynik zawiera ostrzeżenie o nieaktualnym planie.
+- *(łowca-luk)* Zakładając, że godzina początku równa się godzinie końca, Gdy student wysyła wyszukiwanie, Wtedy system je odrzuca z komunikatem.
+- *(łowca-luk)* Zakładając, że sala 2.16 jest zajęta 11:30–12:00, Gdy student szuka sal na 11–12, Wtedy wynik nie zawiera 2.16.
+- *(łowca-luk)* Zakładając, że sala 2.17 jest zajęta do 11:00, Gdy student szuka sal na 11–12, Wtedy wynik zawiera 2.17 (przedziały stykające się nie kolidują).
+- *(łowca-luk)* Zakładając, że sala 2.18 ma rezerwację „oczekuje na zatwierdzenie” na 11–12, Gdy student szuka sal na 11–12, Wtedy wynik nie zawiera 2.18.
 
 ### R-02 Rezerwacja sali (Must) · V0
 Jako student chcę zarezerwować wolną salę na wybrany czas, aby przygotować się z zespołem.
@@ -48,8 +52,14 @@ Jako student chcę zarezerwować wolną salę na wybrany czas, aby przygotować 
 - Wtedy rezerwacja ma status „oczekuje na zatwierdzenie” (R-14), sala jest wstępnie zablokowana i rezerwacja pojawia się na liście „Moje rezerwacje”
 - **Błąd:** Zakładając, że sala 2.14 jest zajęta 10–12, Gdy student wybiera 11–12, Wtedy system odrzuca rezerwację i proponuje 3 najbliższe wolne sale.
 - *(łowca-luk)* Zakładając, że dwóch studentów w tej samej sekundzie rezerwuje 2.15 na 11–13, Gdy obie prośby dotrą do systemu, Wtedy dokładnie jedna zostaje potwierdzona, a druga odrzucona.
-- *(łowca-luk, klient-AI)* Zakładając, że student rezerwuje na dłużej niż 3 h, Gdy wysyła rezerwację, Wtedy system ją odrzuca (limit 3 h dziennie dla studenta).
-- *(łowca-luk)* Zakładając, że rezerwacja ma się zacząć za więcej niż 14 dni, Gdy student ją wysyła, Wtedy system ją odrzuca.
+- *(klient-AI)* Zakładając, że student rezerwuje na dłużej niż 3 h, Gdy wysyła rezerwację, Wtedy system ją odrzuca.
+- *(klient-AI)* Zakładając, że rezerwacja ma się zacząć za więcej niż 14 dni, Gdy student ją wysyła, Wtedy system ją odrzuca.
+- *(łowca-luk)* Zakładając, że rezerwacja trwa dokładnie 3 h i zaczyna się dokładnie za 14 dni, Gdy student ją wysyła, Wtedy system ją przyjmuje (granice są dozwolone).
+- *(łowca-luk)* Zakładając, że student ma już rezerwację 8–11 tego dnia, Gdy rezerwuje 11–13, Wtedy system odrzuca rezerwację (limit 3 h łącznie na dzień).
+- *(łowca-luk)* Zakładając, że wybrany początek rezerwacji już minął, Gdy student ją wysyła, Wtedy system ją odrzuca.
+- *(łowca-luk)* Zakładając, że rezerwacja „oczekuje na zatwierdzenie”, Gdy nadejdzie jej godzina rozpoczęcia bez zatwierdzenia, Wtedy ma status „wygasła”, a sala jest wolna.
+- *(łowca-luk)* Zakładając, że rezerwacja została odrzucona przez dziekanat, Gdy student szuka sal na ten czas, Wtedy sala jest wolna.
+- *(łowca-luk)* Zakładając, że w danym czasie wolna jest tylko 1 inna sala, Gdy rezerwacja zostaje odrzucona z powodu kolizji, Wtedy system proponuje tę 1 salę.
 - *(klient-AI)* Zakładając, że trwa sesja egzaminacyjna, Gdy student próbuje zarezerwować salę, Wtedy system odrzuca rezerwację z komunikatem.
 
 ### R-03 Blokada sal przez zajęcia planowe (Must) · klient-AI
@@ -59,6 +69,10 @@ Jako pracownik dziekanatu chcę, aby zajęcia z USOS automatycznie blokowały sa
 - Wtedy sala 1.01 jest niedostępna do rezerwacji w poniedziałki 8–10
 - **Błąd:** Zakładając, że nowy plan z USOS koliduje z istniejącą rezerwacją studenta, Gdy system pobierze plan, Wtedy rezerwacja studenta zostaje anulowana, a student dostaje e-mail z informacją i propozycją innej sali.
 - *(łowca-luk)* Zakładając, że USOS jest niedostępny, Gdy mija czas synchronizacji, Wtedy system zachowuje ostatni plan i ponawia próbę co 15 min.
+- *(łowca-luk)* Zakładając, że zajęcia w sali 1.01 zostały usunięte z USOS, Gdy system pobierze plan, Wtedy sala 1.01 jest znów dostępna w tym terminie.
+- *(łowca-luk)* Zakładając, że rezerwacja studenta 9–11 (także „oczekująca”) częściowo pokrywa się z nowym wykładem 10–12, Gdy system pobierze plan, Wtedy rezerwacja zostaje anulowana i student dostaje e-mail.
+- *(łowca-luk)* Zakładając, że nie ma żadnej wolnej sali w tym czasie, Gdy rezerwacja zostaje anulowana przez plan, Wtedy e-mail informuje o braku sali zastępczej.
+- *(łowca-luk)* Zakładając, że ten sam plan zostaje pobrany drugi raz, Gdy synchronizacja się kończy, Wtedy student nie dostaje drugiego e-maila.
 
 ### R-04 Anulowanie rezerwacji (Must) · V0
 Jako użytkownik chcę anulować własną rezerwację, aby zwolnić salę dla innych.
