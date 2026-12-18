@@ -1,6 +1,6 @@
 # Architektura – RezSala
 
-Szkice wygenerowało AI (Claude) promptem „diagram z jawnymi założeniami” z instrukcji; każdy diagram został przeczytany i poprawiony – zmiany w [log-poprawek.md](log-poprawek.md). Technologie celowo pominięte – wybór w ADR na Lab 3.
+Szkice wygenerowało AI (Claude) promptem „diagram z jawnymi założeniami” z instrukcji; każdy diagram został przeczytany i poprawiony – zmiany w [log-poprawek.md](log-poprawek.md). Technologie w C4 poziom 2 dopisane na Lab 3 zgodnie z [ADR-001](decyzje/ADR-001-styl-architektury.md) i [ADR-002](decyzje/ADR-002-stos-i-baza.md); wszystkie kontenery poza przeglądarką działają w jednym procesie (modularny monolit).
 
 ## 1. C4 poziom 1 – kontekst
 
@@ -38,12 +38,12 @@ flowchart LR
     uzytkownicy(["Student, prowadzący, dziekanat, administrator, portier"])
 
     subgraph rezsala ["RezSala – granica systemu"]
-        web["Aplikacja web<br/>interfejs dla wszystkich ról"]
-        api["API<br/>reguły rezerwacji, kolizje, zatwierdzanie, raporty"]
-        sync["Synchronizacja planu<br/>pobiera plan, wykrywa kolizje, ponawia co 15 min"]
-        harm["Harmonogram zadań<br/>wygaszanie, przypomnienia, niezwrócony sprzęt, anonimizacja"]
-        powiad["Wysyłka powiadomień<br/>kolejka e-maili bez duplikatów"]
-        db[("Baza danych<br/>sale, sprzęt, rezerwacje, kopia planu")]
+        web["Aplikacja web<br/>interfejs dla wszystkich ról<br/><i>HTML + JS w przeglądarce</i>"]
+        api["API<br/>reguły rezerwacji, kolizje, zatwierdzanie, raporty<br/><i>Node.js + Express</i>"]
+        sync["Synchronizacja planu<br/>pobiera plan, wykrywa kolizje, ponawia co 15 min<br/><i>moduł Node.js, zadanie w tle</i>"]
+        harm["Harmonogram zadań<br/>wygaszanie, przypomnienia, niezwrócony sprzęt, anonimizacja<br/><i>zadanie w tle w procesie Node.js</i>"]
+        powiad["Wysyłka powiadomień<br/>kolejka e-maili bez duplikatów<br/><i>moduł Node.js, outbox w tabeli pow_kolejka</i>"]
+        db[("Baza danych<br/>sale, sprzęt, rezerwacje, kopia planu<br/><i>SQLite, tabele z prefiksem modułu</i>")]
     end
 
     usos[["USOS · zewn."]]
