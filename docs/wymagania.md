@@ -51,7 +51,7 @@ Jako student chcę zarezerwować wolną salę na wybrany czas, aby przygotować 
 - Gdy student rezerwuje ją na 11–13
 - Wtedy rezerwacja ma status „oczekuje na zatwierdzenie” (R-14), sala jest wstępnie zablokowana i rezerwacja pojawia się na liście „Moje rezerwacje”
 - **Błąd:** Zakładając, że sala 2.14 jest zajęta 10–12, Gdy student wybiera 11–12, Wtedy system odrzuca rezerwację i proponuje 3 najbliższe wolne sale.
-- *(łowca-luk)* Zakładając, że dwóch studentów w tej samej sekundzie rezerwuje 2.15 na 11–13, Gdy obie prośby dotrą do systemu, Wtedy dokładnie jedna zostaje potwierdzona, a druga odrzucona.
+- *(łowca-luk)* Zakładając, że dwóch studentów w tej samej sekundzie rezerwuje 2.15 na 11–13, Gdy obie prośby dotrą do systemu, Wtedy dokładnie jedna zostaje przyjęta („oczekuje na zatwierdzenie”), a druga odrzucona.
 - *(klient-AI)* Zakładając, że student rezerwuje na dłużej niż 3 h, Gdy wysyła rezerwację, Wtedy system ją odrzuca.
 - *(klient-AI)* Zakładając, że rezerwacja ma się zacząć za więcej niż 14 dni, Gdy student ją wysyła, Wtedy system ją odrzuca.
 - *(łowca-luk)* Zakładając, że rezerwacja trwa dokładnie 3 h i zaczyna się dokładnie za 14 dni, Gdy student ją wysyła, Wtedy system ją przyjmuje (granice są dozwolone).
